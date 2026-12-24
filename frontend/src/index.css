@@ -1,0 +1,447 @@
+@import "tailwindcss";
+@import "./styles/theme.css";
+
+/* ========================================
+   Global Foundation
+======================================== */
+
+:root {
+  font-family: "Inter Variable", Inter, system-ui, sans-serif;
+
+  color: var(--color-primary-text);
+  background: var(--color-void);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: #343347 transparent;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+#root {
+  min-height: 100vh;
+  min-height: 100dvh;
+  isolation: isolate;
+}
+
+/* ========================================
+   Typography
+======================================== */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+p {
+  overflow-wrap: anywhere;
+}
+
+pre,
+code {
+  font-family:
+    "Cascadia Code",
+    Consolas,
+    "Courier New",
+    monospace;
+}
+
+pre {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+kbd {
+  font-family: var(--font-sans);
+  font-weight: 500;
+}
+
+/* ========================================
+   Interactive Elements
+======================================== */
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+a,
+input,
+textarea,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--color-lavender);
+  outline-offset: 3px;
+}
+
+summary {
+  cursor: pointer;
+}
+
+nav a {
+  text-decoration: none;
+}
+
+::selection {
+  background: var(--color-brand);
+  color: white;
+}
+
+/* ========================================
+   Scrollbars
+======================================== */
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #343347;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-border-hover);
+}
+
+main {
+  min-width: 0;
+  scrollbar-width: thin;
+  scrollbar-color: #343347 transparent;
+}
+
+/* ========================================
+   Application Backgrounds
+======================================== */
+
+.ambient-background {
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgb(112 69 216 / 10%),
+      transparent 55%
+    ),
+    var(--color-void);
+}
+
+.glass-panel {
+  background: rgb(21 21 31 / 88%);
+  border: 1px solid var(--color-divider);
+}
+
+.brand-gradient {
+  background: linear-gradient(
+    135deg,
+    #d0c2ff,
+    #9472f5
+  );
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ========================================
+   Reusable Workspace Styles
+======================================== */
+
+.workspace-section {
+  width: 100%;
+  min-width: 0;
+}
+
+.section-heading {
+  color: var(--color-primary-text);
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.section-description {
+  color: var(--color-muted-text);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.surface-interactive {
+  border: 1px solid var(--color-divider);
+  background: var(--color-panel);
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+.surface-interactive:hover {
+  border-color: var(--color-border-hover);
+  background: var(--color-elevated);
+}
+
+.break-path {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.scrollbar-hidden {
+  scrollbar-width: none;
+}
+
+.scrollbar-hidden::-webkit-scrollbar {
+  display: none;
+}
+
+/* ========================================
+   Dialogs
+======================================== */
+
+dialog {
+  color-scheme: dark;
+  max-width: calc(100vw - 2rem);
+  max-height: calc(100dvh - 2rem);
+}
+
+dialog::backdrop {
+  background: rgb(0 0 0 / 70%);
+  backdrop-filter: blur(3px);
+}
+
+/* ========================================
+   Dependency Graph - React Flow
+======================================== */
+
+.dependency-flow {
+  --xy-background-color: var(--color-void);
+  --xy-node-border-radius: 12px;
+  --xy-edge-stroke: #9472f5;
+  --xy-edge-stroke-width: 1.5;
+
+  --xy-controls-button-background-color:
+    var(--color-panel);
+
+  --xy-controls-button-background-color-hover:
+    var(--color-elevated);
+
+  --xy-controls-button-color:
+    var(--color-secondary-text);
+
+  --xy-controls-button-border-color:
+    var(--color-divider);
+}
+
+.dependency-flow .react-flow__controls {
+  overflow: hidden;
+  border: 1px solid var(--color-divider);
+  border-radius: 10px;
+  background: var(--color-panel);
+  box-shadow: var(--shadow-panel);
+}
+
+.dependency-flow .react-flow__controls-button {
+  background: var(--color-panel);
+  color: var(--color-secondary-text);
+  border-bottom: 1px solid var(--color-divider);
+}
+
+.dependency-flow .react-flow__controls-button:hover {
+  background: var(--color-elevated);
+  color: var(--color-lavender);
+}
+
+.dependency-flow .react-flow__controls-button svg {
+  fill: currentColor;
+}
+
+.dependency-flow .react-flow__node {
+  cursor: grab;
+}
+
+.dependency-flow .react-flow__node.dragging {
+  cursor: grabbing;
+}
+
+.dependency-flow .react-flow__edge-text {
+  font-family: var(--font-sans);
+}
+
+.dependency-flow .react-flow__attribution {
+  background: var(--color-panel);
+  color: var(--color-muted-text);
+}
+
+.dependency-flow .react-flow__attribution a {
+  color: var(--color-secondary-text);
+}
+
+.dependency-flow .react-flow__minimap {
+  overflow: hidden;
+  border: 1px solid var(--color-divider);
+  border-radius: 10px;
+}
+
+.dependency-flow .react-flow__handle {
+  pointer-events: none;
+}
+
+/* ========================================
+   Mobile Improvements
+======================================== */
+
+@media (max-width: 640px) {
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+}
+
+/* ========================================
+   Accessibility
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ========================================
+   Responsive Application Shell
+======================================== */
+
+#main-workspace {
+  min-width: 0;
+  min-height: 0;
+  overscroll-behavior-y: contain;
+}
+
+/* Native application drawers */
+
+#mobile-navigation,
+#mobile-context {
+  height: 100vh;
+  height: 100dvh;
+  max-height: none;
+  overflow: hidden;
+}
+
+#mobile-navigation {
+  max-width: 90vw;
+}
+
+#mobile-context {
+  max-width: 95vw;
+}
+
+/* Prevent scroll chaining between panels */
+
+#mobile-navigation nav,
+#mobile-context aside {
+  overscroll-behavior: contain;
+}
+
+/* Responsive content */
+
+img,
+video {
+  max-width: 100%;
+}
+
+@media (max-width: 640px) {
+
+  #main-workspace {
+    scroll-padding-bottom: 1rem;
+  }
+
+  #mobile-navigation select {
+    font-size: 16px;
+  }
+
+  #mobile-context {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+}
+
+/* Touch device interactions */
+
+@media (hover: none) {
+
+  button,
+  a,
+  select {
+    touch-action: manipulation;
+  }
+
+}

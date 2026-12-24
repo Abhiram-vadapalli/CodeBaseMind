@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+env/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# IDE
+.vscode/
+.idea/
+
+# Uploaded repositories and generated storage
+data/repositories/
+storage/
+uploads/
+temp/
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# AI model cache
+.cache/
+model_cache/
+
+# Logs
+*.log
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Frontend
+node_modules/
+dist/
+.vite/
+
+# Operating system
+.DS_Store
+Thumbs.db
